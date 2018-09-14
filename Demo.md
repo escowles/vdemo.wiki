@@ -18,8 +18,8 @@ saved_armor = meta.persister.save(resource: armor)
 ...
 
 # deleting objects
-meta.delete(resource: armor)
-meta.delete(resource: helmet)
+meta.persister.delete(resource: armor)
+meta.persister.delete(resource: helmet)
 
 # working with files
 store = Valkyrie.config.storage_adapter

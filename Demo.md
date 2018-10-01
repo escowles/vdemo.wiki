@@ -4,12 +4,19 @@ Command-line demo
 # working with metadata
 meta = Valkyrie.config.metadata_adapter
 
-## creating objects
+# creating objects
 helmet = Helmet.new(title: "Winged Helm", creator: ["Alice", "Bob"])
 saved_helmet = meta.persister.save(resource: helmet)
 
 armor = Armor.new(title: "My Awesome Armor", member_ids: [saved_helmet.id])
 saved_armor = meta.persister.save(resource: armor)
+
+# updating with change sets
+helmet_change_set = HelmetChangeSet.new(helmet)
+helmet_change_set.validate({title: nil})
+helmet_change_set.validate({title: "Extra Winged Helm"})
+helmet_change_set.sync
+updated_helmet = meta.persister.save(resource: helmet_change_set.resource)
 
 # loading objects
 

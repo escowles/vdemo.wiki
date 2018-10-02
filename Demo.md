@@ -18,9 +18,10 @@ helmet_change_set.validate({title: "Extra Winged Helm"})
 helmet_change_set.sync
 updated_helmet = meta.persister.save(resource: helmet_change_set.resource)
 
-# loading objects
-
 # queries
+meta.query_service.find_all
+meta.query_service.find_all_of_model(model: Armor)
+meta.query_service.find_by(id: saved_helmet.id)
 
 # deleting objects
 meta.persister.delete(resource: armor)

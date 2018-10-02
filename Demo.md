@@ -36,3 +36,14 @@ file = store.upload(file: upload, original_filename: "valkyrie.png", resource: u
 # deleting files
 store.delete(id: file.id)
 ```
+
+## Questions
+
+1. What's the difference between `helmet` and `save_helmet`, `armor` and `saved_armor`?
+1. How is the change set similar to the model? Why?
+1. What does `.sync` do?
+1. How is `updated_helmet` different than `saved_helmet` or `helmet`
+1. What limitations are there with querying?
+1. Where is `file` located?
+1. What happens to `tempfile`
+

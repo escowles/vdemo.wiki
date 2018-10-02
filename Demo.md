@@ -24,8 +24,10 @@ meta.query_service.find_all_of_model(model: Armor)
 meta.query_service.find_by(id: saved_helmet.id)
 
 # deleting objects
-meta.persister.delete(resource: armor)
-meta.persister.delete(resource: helmet)
+meta.persister.delete(resource: saved_armor)
+meta.persister.delete(resource: saved_helmet)
+meta.query_service.find_by(id: saved_armor.id)
+meta.query_service.find_by(id: saved_helmet.id)
 
 # working with files
 store = Valkyrie.config.storage_adapter

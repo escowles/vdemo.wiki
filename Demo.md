@@ -30,4 +30,7 @@ meta.persister.delete(resource: helmet)
 
 # working with files
 store = Valkyrie.config.storage_adapter
+tempfile = File.new(Rails.root.join("spec", "fixtures", "valkyrie.png"))
+upload = ActionDispatch::Http::UploadedFile.new tempfile: tempfile, filename: 'valkyrie.png', type: 'image/png'
+file = store.upload(file: upload, original_filename: "valkyrie.png", resource: updated_helmet)
 ```

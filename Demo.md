@@ -22,8 +22,6 @@ updated_helmet = meta.persister.save(resource: helmet_change_set.resource)
 
 # queries
 
-...
-
 # deleting objects
 meta.persister.delete(resource: armor)
 meta.persister.delete(resource: helmet)
